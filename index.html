@@ -101,8 +101,7 @@
       <!-- Trees Section  -->
       <section class="trees relative">
         <h1 class="text-center font-semibold text-3xl">Choose Your Trees</h1>
-        
-        
+
         <div class="grid grid-cols-12 my-10 gap-7">
           <div class="col-span-12 lg:col-span-2">
             <h1 class="text-xl font-semibold mb-4">Categories</h1>
@@ -110,37 +109,33 @@
           </div>
 
           <!-- spinner  -->
-          <div id="spinner" class="text-center col-span-12 lg:col-span-8 hidden">
+          <div
+            id="spinner"
+            class="text-center col-span-12 lg:col-span-8 hidden"
+          >
             <span class="loading loading-spinner loading-md"></span>
           </div>
 
           <div
             id="card-section"
             class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 col-span-12 lg:col-span-8"
+          ></div>
+          <div
+            class="bg-white col-span-12 lg:col-span-2 h-full p-4 rounded-2xl"
           >
-          
-        </div>
-          <div class="bg-white col-span-12 lg:col-span-2 h-full p-4 rounded-2xl">
             <h1 class="text-xl font-semibold">Your Cart</h1>
-            <div id="add-to-cart-container" class="my-4 space-y-2">
-              <div
-                class="box bg-[#F0FDF4] flex items-center justify-between py-2 px-3 rounded-lg"
-              >
-                <div class="">
-                  <h1>manage trees</h1>
-                  <p>
-                    <i class="fa-solid fa-bangladeshi-taka-sign"></i>
-                    <span>500</span>
-                  </p>
-                </div>
-                <i class="fa-solid fa-xmark cursor-pointer"></i>
-              </div>             
-            </div>
+            <div id="add-to-cart-container" class="my-4 space-y-2"></div>
 
-             <div class="border-t border-[#1F2937] flex justify-between items-center">
-                <h4>Total :</h4>
-                <p><i class="fa-solid fa-bangladeshi-taka-sign"></i><span>500</span> </p>
-              </div>
+            <div
+              id="total-section"
+              class="border-t border-[#1F2937] justify-between items-center hidden"
+            >
+              <h4>Total :</h4>
+              <p>
+                <i class="fa-solid fa-bangladeshi-taka-sign"></i
+                ><span id="total-price">0</span>
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -151,9 +146,7 @@
         <!-- <button class="btn" onclick="my_modal_5.showModal()">open modal</button> -->
         <dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
           <div class="modal-box">
-            <div id="modalBox" class="space-y-2">
-              
-            </div>
+            <div id="modalBox" class="space-y-2"></div>
             <div class="modal-action">
               <form method="dialog">
                 <!-- if there is a button in form, it will close the modal -->

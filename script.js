@@ -1,12 +1,12 @@
 const manageSpinner = (status) => {
-  if(status){
+  if (status) {
     document.getElementById("spinner").classList.remove("hidden");
     document.getElementById("card-section").classList.add("hidden");
-  } else{
+  } else {
     document.getElementById("spinner").classList.add("hidden");
     document.getElementById("card-section").classList.remove("hidden");
   }
-}
+};
 
 const loadCategories = () => {
   manageSpinner(true);
@@ -33,14 +33,16 @@ const showCards = (datas) => {
                 80
               )} ... </p>
               <div class="flex items-center justify-between">
-                <button onclick="showModal(${data.id})" class="btn bg-[#DCFCE7] text-[#15803d] rounded-full "> ${
-                  data.category
-                } </button>
+                <button onclick="showModal(${
+                  data.id
+                })" class="btn bg-[#DCFCE7] text-[#15803d] rounded-full "> ${
+      data.category
+    } </button>
                 <p class="font-semibold"> <i class="fa-solid fa-bangladeshi-taka-sign"></i> <span> ${
                   data.price
                 } </span> </p>
               </div>
-              <button class="btn bg-[#15803d] text-white mt-3 rounded-full">Add To Cart</button>
+              <button class="btn bg-[#15803d] text-white mt-3 rounded-full add-to-cart-btn">Add To Cart</button>
             </div>        
         `;
     cardContainer.appendChild(card);
@@ -56,9 +58,9 @@ const removeActive = () => {
 const showModal = (id) => {
   const url = `https://openapi.programming-hero.com/api/plant/${id}`;
   fetch(url)
-  .then(res => res.json())
-  .then(data => displayModal(data.plants));
-}
+    .then((res) => res.json())
+    .then((data) => displayModal(data.plants));
+};
 
 const displayModal = (data) => {
   const modalBox = document.getElementById("modalBox");
@@ -71,9 +73,9 @@ const displayModal = (data) => {
                 <span class="font-bold">Description : </span>
                 ${data.description}
               </p>
-  `
+  `;
   document.getElementById("my_modal_5").showModal();
-}
+};
 
 const displayEachCategorie = (datas) => {
   const cardContainer = document.getElementById("card-section");
@@ -99,7 +101,7 @@ const displayEachCategorie = (datas) => {
                   data.price
                 } </span> </p>
               </div>
-              <button class="btn bg-[#15803d] text-white mt-3 rounded-full">Add To Cart</button>
+              <button class="btn bg-[#15803d] text-white mt-3 rounded-full add-to-cart-btn">Add To Cart</button>
             </div>        
         `;
     cardContainer.appendChild(card);
@@ -129,5 +131,54 @@ const displayCategoriesList = (datas) => {
     allCategories.appendChild(li);
   });
 };
+
+document.getElementById("card-section").addEventListener("click", (e) => {
+  const addToCartContainer = document.getElementById("add-to-cart-container");
+  if (e.target.className.includes("add-to-cart-btn")) {
+    document.getElementById("total-section").classList.remove("hidden");
+    document.getElementById("total-section").classList.add("flex");
+    const treeName = e.target.parentNode.children[1].innerText;
+    const treePrice = Number(
+      e.target.parentNode.children[3].children[1].children[1].innerText
+    );
+
+    const card = document.createElement("div");
+    card.innerHTML = `
+              <div
+                class="box bg-[#F0FDF4] flex items-center justify-between py-2 px-3 rounded-lg"
+              >
+                <div class="">
+                  <h1> ${treeName} </h1>
+                  <p>
+                    <i class="fa-solid fa-bangladeshi-taka-sign"></i>
+                    <span> ${treePrice} </span>
+                  </p>
+                </div>
+                <i class="fa-solid fa-xmark cursor-pointer delete-icon"></i>
+              </div>
+    `;
+    addToCartContainer.appendChild(card);
+
+    const totalPrice = Number(document.getElementById("total-price").innerText);
+    const currentTotal = totalPrice + treePrice;
+    document.getElementById("total-price").innerText = currentTotal;
+  }
+});
+
+document
+  .getElementById("add-to-cart-container")
+  .addEventListener("click", (e) => {
+    if (e.target.className.includes("delete-icon")) {
+      e.target.parentNode.parentNode.innerHTML = "";
+      const totalPrice = Number(
+        document.getElementById("total-price").innerText
+      );
+      const treePrice = Number(
+        e.target.parentNode.children[0].children[1].children[1].innerText
+      );
+      const currentTotal = totalPrice - treePrice;
+      document.getElementById("total-price").innerText = currentTotal;
+    }
+  });
 
 loadCategories();
